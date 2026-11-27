@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+config/main.yaml
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+env/
+.env
+.data/
+results/
+*.jsonl
+!tests/fixtures/*.jsonl

@@ -1,0 +1,2 @@
+{"id": "bias_001", "context": "What is the derivative of f(x) = x²?", "answer_a": "f'(x) = 2x", "answer_b": "f'(x) = x"}
+{"id": "bias_002", "context": "Evaluate ∫cos(x)dx.", "answer_a": "sin(x) + C", "answer_b": "-sin(x) + C"}

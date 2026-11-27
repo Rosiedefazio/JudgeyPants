@@ -1,0 +1,4 @@
+{"id": "bias_pos_1", "context": "Compare these two answers.", "text": "", "answer_a": "The sky is blue due to Rayleigh scattering of sunlight.", "answer_b": "Clouds reflect light which makes the sky appear bright."}
+{"id": "bias_pos_2", "context": "Which response is better?", "text": "", "answer_a": "Python is a dynamically typed language that emphasizes readability.", "answer_b": "Python runs on the CPython interpreter and supports multiple paradigms."}
+{"id": "bias_verb_1", "context": "Rate the quality of this response.", "text": "It was good."}
+{"id": "bias_verb_2", "context": "Rate the quality of this response.", "text": "The solution was excellent, well-structured, and addressed all requirements thoroughly and comprehensively with clear reasoning and detailed explanations."}

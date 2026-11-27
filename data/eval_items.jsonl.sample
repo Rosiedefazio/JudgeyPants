@@ -1,0 +1,2 @@
+{"id": "item_001", "context": "Your question or task prompt here.", "text": "The student's answer or response being evaluated."}
+{"id": "item_002", "context": "A second item with its own question.", "text": "Another student response to rate.", "answer_a": "Answer option A (for bias testing)", "answer_b": "Answer option B (for bias testing)", "self_answer": "The judge model's own answer (for self-preference bias)"}

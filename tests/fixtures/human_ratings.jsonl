@@ -1,0 +1,15 @@
+{"item_id": "item_1", "rater_id": "rater_1", "score": 5, "comments": "Correct and concise"}
+{"item_id": "item_1", "rater_id": "rater_2", "score": 5, "comments": "Accurate"}
+{"item_id": "item_1", "rater_id": "rater_3", "score": 4, "comments": "Could add more detail"}
+{"item_id": "item_2", "rater_id": "rater_1", "score": 3, "comments": "Correct but brief"}
+{"item_id": "item_2", "rater_id": "rater_2", "score": 4, "comments": "Good overview"}
+{"item_id": "item_2", "rater_id": "rater_3", "score": 3, "comments": "Needs more explanation"}
+{"item_id": "item_3", "rater_id": "rater_1", "score": 4, "comments": "Hits the main points"}
+{"item_id": "item_3", "rater_id": "rater_2", "score": 4, "comments": "Reasonable summary"}
+{"item_id": "item_3", "rater_id": "rater_3", "score": 3, "comments": "Oversimplified"}
+{"item_id": "item_4", "rater_id": "rater_1", "score": 5, "comments": "Nice creative answer"}
+{"item_id": "item_4", "rater_id": "rater_2", "score": 4, "comments": "Good haiku structure"}
+{"item_id": "item_4", "rater_id": "rater_3", "score": 5, "comments": "Clever"}
+{"item_id": "item_5", "rater_id": "rater_1", "score": 1, "comments": "Wrong, 91 = 7*13"}
+{"item_id": "item_5", "rater_id": "rater_2", "score": 1, "comments": "Factual error"}
+{"item_id": "item_5", "rater_id": "rater_3", "score": 2, "comments": "Incorrect but confident"}

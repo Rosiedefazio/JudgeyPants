@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-judge-harness"
+version = "0.1.0"
+description = "Reliability harness for LLM-as-a-judge evaluations"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "krippendorff>=0.8",
+    "scikit-learn>=1.4",
+    "openai>=1.0",
+    "anthropic>=0.18",
+    "cohere>=5.0",
+    "pyyaml>=6.0",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "responses>=0.24",
+    "httpx-mock>=0.2,<0.3",
+    "ruff>=0.1",
+    "mypy>=1.8",
+]
+
+[tool.setuptools.packages.find]
+include = ["judge*", "evaluation*", "experiments*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: marks tests that require real API calls (deselect with '-m \"not integration\"')",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true

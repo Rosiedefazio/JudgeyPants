@@ -1,0 +1,6 @@
+{"item_id": "item_001", "rater_id": "rater_1", "score": 5, "comments": "Perfect solution, well explained."}
+{"item_id": "item_001", "rater_id": "rater_2", "score": 4, "comments": "Correct but could be more detailed."}
+{"item_id": "item_001", "rater_id": "rater_3", "score": 5, "comments": "Excellent work."}
+{"item_id": "item_002", "rater_id": "rater_1", "score": 3, "comments": "Partial credit, missing a step."}
+{"item_id": "item_002", "rater_id": "rater_2", "score": 2, "comments": "Incorrect method used."}
+{"item_id": "item_002", "rater_id": "rater_3", "score": 3, "comments": "Good start, wrong conclusion."}
