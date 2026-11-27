@@ -1,0 +1,86 @@
+# =============================================================================
+# LLM Judge Harness — Configuration Template
+# =============================================================================
+# Copy this file to main.yaml and fill in your values.
+# Usage: python cli.py run --config config/template.yaml
+# =============================================================================
+
+# ---- Judge Configuration ---------------------------------------------------
+# Controls which LLM models act as judges and how they are called.
+judge:
+  # Default provider (overridden per-model by api_url when present)
+  # Options: openai, anthropic, cohere, or any OpenAI-compatible API
+  provider: openai
+
+  # Generation parameters (applied to all models)
+  temperature: 0.0       # 0.0 for deterministic scoring
+  max_tokens: 2000       # Maximum response length
+
+  # List of judge models to evaluate. Each model runs the full evaluation
+  # pipeline sequentially. All fields are required per model.
+  models:
+    - name: "my_openai_model"
+      api_url: "https://api.openai.com/v1"   # OpenAI-compatible endpoint
+      model_name: "gpt-4o"                   # Model identifier sent in the request
+      api_key: "sk-your-api-key-here"        # Your API key
+
+    - name: "my_anthropic_model"
+      api_url: "https://api.anthropic.com"
+      model_name: "claude-sonnet-4-20250514"
+      api_key: "sk-ant-your-api-key-here"
+
+    - name: "my_local_model"
+      api_url: "http://127.0.0.1:9931/"     # vLLM, Ollama, or LM Studio
+      model_name: "qwen3.6"                  # Model name as exposed by the server
+      api_key: "local"                       # Any string works for local models
+
+# ---- Prompt Configuration --------------------------------------------------
+# Defines the system prompt, output format, and scoring rubric used by the judge.
+prompter:
+  # Jinja-style system prompt template.
+  # Use {rubric} to inject the rubric below.
+  system_prompt: |
+    You are an expert evaluator. You are given a problem and a student's solution.
+    Rate the solution on a 1-5 scale based on the rubric below.
+    Rubric:
+    {rubric}
+    Output only a JSON object: {{"score": <int>, "reason": "<string>"}}
+
+  # Expected output format for the judge response.
+  # Options: json, text
+  output_format: json
+
+  # Scoring rubric — a list of criteria with descriptions.
+  rubric:
+    - criteria: correctness
+      description: "Is the final answer mathematically correct?"
+    - criteria: method
+      description: "Was the correct method/approach used?"
+    - criteria: completeness
+      description: "Were all steps shown clearly?"
+
+# ---- Dataset Configuration -------------------------------------------------
+# Paths to JSONL data files. See data/README.md for format details.
+dataset:
+  path: data/eval_items.jsonl       # Main evaluation items (id, context, text)
+
+# Optional: separate dataset for bias detection (id, context, answer_a, answer_b)
+# Leave unset or empty path to use dataset.path
+bias_dataset:
+  path: data/bias_items.jsonl
+
+# Human rater annotations for agreement calculation
+human_ratings:
+  path: data/human_ratings.jsonl    # (item_id, rater_id, score, comments)
+
+# ---- Bias Study Configuration ----------------------------------------------
+# Controls which bias detection tests to run.
+bias_study:
+  run_position_bias: true           # Tests whether answer order affects scores
+  run_verbosity_bias: false         # Tests whether response length affects scores
+  run_self_preference: false        # Tests whether judge favors its own answers
+
+# ---- Output Configuration --------------------------------------------------
+output:
+  directory: results/               # Directory for all output files
+  export_disagreement_set: true     # Export items where judge disagrees with humans
