@@ -1,5 +1,5 @@
 # =============================================================================
-# LLM Judge Harness — Configuration Template
+# JudgeyPants — Configuration Template
 # =============================================================================
 # Copy this file to main.yaml and fill in your values.
 # Usage: python cli.py run --config config/template.yaml

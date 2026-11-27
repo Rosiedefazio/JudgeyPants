@@ -1,6 +1,6 @@
-# LLM-as-a-Judge Reliability Harness
+# JudgeyPants
 
-A [N]-item evaluation framework for auditing LLM judges, with human rater comparison, bias detection, and reproducible results.
+A fun, reliable evaluation framework for auditing LLM judges — with human rater comparison, bias detection, and reproducible results. Because every judge needs some pants.
 
 ## Features
 
@@ -15,7 +15,7 @@ A [N]-item evaluation framework for auditing LLM judges, with human rater compar
 ## Installation
 
 ```bash
-cd llm_judge_harness
+cd judgeypants
 pip install -e ".[dev]"
 ```
 
@@ -48,7 +48,7 @@ python cli.py human --dataset data/eval_items.jsonl --output data/human_ratings.
 ## Project Structure
 
 ```
-llm_judge_harness/
+judgeypants/
 ├── config/main.yaml                    # Single-file reproducible config
 ├── judge/
 │   ├── client.py                       # Unified API wrapper
